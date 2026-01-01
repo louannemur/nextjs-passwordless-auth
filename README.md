@@ -1,36 +1,126 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Passwordless Authentication
 
-## Getting Started
+A production-ready Next.js 15 template with **completely passwordless** authentication using magic link email codes. No passwords, no complexity—just secure, modern authentication.
 
-First, run the development server:
+## Features
+
+- ✅ **Passwordless Authentication** - 6-digit email codes with 15-minute expiration
+- ✅ **Email Verification** - Token-based email verification for new accounts
+- ✅ **JWT Sessions** - Secure token-based authentication (7d or 30d expiration)
+- ✅ **Role-Based Access Control** - Built-in USER and ADMIN roles
+- ✅ **User Profiles** - Profile editor with bio, website, and profile photo
+- ✅ **Email Integration** - Resend for reliable email delivery
+- ✅ **Modern Stack** - Next.js 15, TypeScript, Prisma, Tailwind CSS
+- ✅ **Production Ready** - Secure, tested, and ready to deploy
+
+## Quick Start
 
 ```bash
+# Clone the repository
+git clone https://github.com/yourusername/nextjs-passwordless-auth.git
+cd nextjs-passwordless-auth
+
+# Install dependencies
+npm install
+
+# Copy environment variables
+cp .env.example .env.local
+
+# Set up your database and update .env.local with your DATABASE_URL
+
+# Run database migrations
+npm run prisma:migrate
+
+# Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit [http://localhost:3000](http://localhost:3000) to see your app!
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Framework:** [Next.js 15](https://nextjs.org/) (App Router)
+- **Language:** [TypeScript](https://www.typescriptlang.org/)
+- **Database:** [PostgreSQL](https://www.postgresql.org/) + [Prisma ORM](https://www.prisma.io/)
+- **Email:** [Resend](https://resend.com/)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+- **Authentication:** JWT ([jsonwebtoken](https://github.com/auth0/node-jsonwebtoken))
+- **Validation:** [Zod](https://zod.dev/)
 
-## Learn More
+## How It Works
 
-To learn more about Next.js, take a look at the following resources:
+### Registration Flow
+1. User enters email and display name
+2. System creates account and sends verification email
+3. User clicks verification link
+4. Email is verified → ready to login
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Login Flow
+1. User enters email address
+2. System generates 6-digit code (expires in 15 min)
+3. Code is sent to user's email
+4. User enters code (or clicks magic link)
+5. System verifies code → issues JWT token
+6. User is logged in
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Environment Variables
 
-## Deploy on Vercel
+See `.env.example` for all required variables. Key ones:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `DATABASE_URL` - PostgreSQL connection string
+- `JWT_SECRET` - Secret key for signing JWT tokens (use `openssl rand -base64 32`)
+- `RESEND_API_KEY` - Get from [resend.com/api-keys](https://resend.com/api-keys)
+- `NEXT_PUBLIC_APP_URL` - Your app's URL
+- `FROM_EMAIL` - Verified sending email address
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Development
+
+```bash
+# Run development server
+npm run dev
+
+# Run database migrations
+npm run prisma:migrate
+
+# Open Prisma Studio (database GUI)
+npm run prisma:studio
+
+# Build for production
+npm run build
+```
+
+## Deployment
+
+Deploy to Vercel in minutes:
+
+1. Push code to GitHub
+2. Import repository in [Vercel](https://vercel.com)
+3. Add environment variables
+4. Deploy!
+
+For database, use [Neon](https://neon.tech) or [Supabase](https://supabase.com).
+
+See `SETUP.md` for detailed instructions.
+
+## Customization
+
+### Add New Roles
+1. Update `UserRole` enum in `prisma/schema.prisma`
+2. Run `npm run prisma:migrate`
+3. Update `AuthGuard` allowedRoles
+
+### Customize Emails
+Edit templates in `src/lib/email.ts`
+
+### Add Profile Fields
+1. Add to `User` model in schema
+2. Run migration
+3. Update profile page
+
+## License
+
+MIT License - see LICENSE file for details.
+
+---
+
+Built with ❤️ using Next.js and TypeScript
