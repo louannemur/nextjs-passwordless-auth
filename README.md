@@ -17,7 +17,7 @@ A production-ready Next.js 15 template with **completely passwordless** authenti
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/nextjs-passwordless-auth.git
+git clone https://github.com/louannemur/nextjs-passwordless-auth.git
 cd nextjs-passwordless-auth
 
 # Install dependencies
@@ -100,8 +100,6 @@ Deploy to Vercel in minutes:
 
 For database, use [Neon](https://neon.tech) or [Supabase](https://supabase.com).
 
-See `SETUP.md` for detailed instructions.
-
 ## Customization
 
 ### Add New Roles
@@ -117,10 +115,6 @@ Edit templates in `src/lib/email.ts`
 2. Run migration
 3. Update profile page
 
-## License
-
-MIT License - see LICENSE file for details.
-
 ---
 
-Built with ❤️ using Next.js and TypeScript
+Built with Next.js and TypeScript
